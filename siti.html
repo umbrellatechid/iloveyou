@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Date?</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+
+    <style>
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+        }
+
+        body{
+            min-height:100vh;
+            display:flex;
+            justify-content:center;
+            align-items:center;
+            background:#ffffff;
+            font-family:'Poppins',sans-serif;
+            overflow:hidden;
+        }
+
+        .container{
+            width:100%;
+            max-width:700px;
+            text-align:center;
+            padding:40px 20px;
+        }
+
+        .container img{
+            width:170px;
+            display:block;
+            margin:0 auto 20px;
+        }
+
+        .tag{
+            display:inline-block;
+            background:#111;
+            color:#fff;
+            padding:8px 18px;
+            border-radius:8px;
+            font-size:14px;
+            font-weight:600;
+            margin-bottom:25px;
+        }
+
+        h1{
+            font-family:'Playfair Display',serif;
+            color:#ef3d67;
+            font-size:60px;
+            line-height:1.2;
+            margin-bottom:50px;
+        }
+
+        .buttons{
+            display:flex;
+            justify-content:center;
+            align-items:center;
+            gap:35px;
+            margin-top:25px;
+        }
+
+        button{
+            border:none;
+            outline:none;
+            cursor:pointer;
+            padding:18px 45px;
+            border-radius:999px;
+            font-size:22px;
+            font-weight:700;
+            transition:.25s;
+        }
+
+        .yes{
+            background:#ff3b68;
+            color:white;
+            box-shadow:0 10px 25px rgba(255,59,104,.35);
+        }
+
+        .no{
+            background:#f5a623;
+            color:white;
+            box-shadow:0 10px 25px rgba(245,166,35,.35);
+        }
+
+        .message{
+            display:none;
+            margin-top:40px;
+            color:#ef3d67;
+            font-size:32px;
+            font-weight:bold;
+        }
+
+        @media(max-width:768px){
+
+            h1{
+                font-size:42px;
+            }
+
+            .container img{
+                width:140px;
+            }
+
+            .buttons{
+                gap:20px;
+            }
+
+            button{
+                padding:15px 35px;
+                font-size:18px;
+            }
+
+        }
+
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <img src="WhatsApp Image 2026-06-27 at 15.43.24.jpeg" alt="">
+
+    <div class="tag">
+        NO PRESSURE BUT... SAY YES 🙏
+    </div>
+
+    <h1>
+        Will you go on a date<br>
+        with me?
+    </h1>
+
+    <div class="buttons">
+
+        <button class="yes">
+            Yes ❤️
+        </button>
+
+        <button class="no">
+            No
+        </button>
+
+    </div>
+
+    <div class="message">
+        ❤️ YAY!! I knew you'd say YES ❤️
+    </div>
+
+</div>
+
+<script>
+
+const yesBtn = document.querySelector(".yes");
+const noBtn = document.querySelector(".no");
+const message = document.querySelector(".message");
+
+let scale = 1;
+
+function moveButton(){
+
+    scale += 0.15;
+
+    yesBtn.style.transform = `scale(${scale})`;
+
+    const width = noBtn.offsetWidth;
+    const height = noBtn.offsetHeight;
+
+    const maxX = window.innerWidth - width - 20;
+    const maxY = window.innerHeight - height - 20;
+
+    noBtn.style.position = "fixed";
+    noBtn.style.left = Math.random() * maxX + "px";
+    noBtn.style.top = Math.random() * maxY + "px";
+}
+
+["mouseenter","click","touchstart"].forEach(event=>{
+    noBtn.addEventListener(event,function(e){
+        e.preventDefault();
+        moveButton();
+    });
+});
+
+yesBtn.addEventListener("click",()=>{
+
+    document.querySelector("h1").innerHTML="YAY!! ❤️<br>See you on our date!";
+
+    document.querySelector(".tag").style.display="none";
+
+    noBtn.style.display="none";
+
+    message.style.display="block";
+
+    yesBtn.innerHTML="❤️";
+
+    yesBtn.style.transform="scale(1.5)";
+});
+
+</script>
+
+</body>
+</html>
